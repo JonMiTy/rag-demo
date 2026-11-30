@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Admin</title>
+</head>
+<body>
+    <p><a href="/">Chat</a> | <a href="/submit">Submit Facts</a> | <a href="/admin">Admin</a></p>
+    <h1>Admin</h1>
+
+    <h2>Pending Facts</h2>
+    {% if pending_facts %}
+        <ul>
+        {% for fact in pending_facts %}
+            <li>
+                {{ fact.text }} (submitted by {{ fact.author }})
+                <form method="post" action="/admin/approve/{{ fact.id }}" style="display: inline">
+                    <button type="submit">Approve</button>
+                </form>
+                <form method="post" action="/admin/reject/{{ fact.id }}" style="display: inline">
+                    <button type="submit">Reject</button>
+                </form>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No pending facts.</p>
+    {% endif %}
+
+    <h2>Rejected Facts</h2>
+    {% if rejected_facts %}
+        <ul>
+        {% for fact in rejected_facts %}
+            <li>{{ fact.text }} (submitted by {{ fact.author }})</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No rejected facts.</p>
+    {% endif %}
+
+    <h2>System Prompt</h2>
+    <form method="post" action="/admin/prompt">
+        <textarea name="system_prompt" rows="15" cols="80">{{ system_prompt }}</textarea><br>
+        <button type="submit">Save Prompt</button>
+    </form>
+</body>
+</html>

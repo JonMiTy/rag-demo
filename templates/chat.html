@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Chat</title>
+</head>
+<body>
+    <p><a href="/">Chat</a> | <a href="/submit">Submit Facts</a> | <a href="/admin">Admin</a></p>
+    <h1>Ask the Collegian Sports Chatbot</h1>
+
+    <form method="post">
+        <input type="text" name="question" value="{{ question }}"
+               maxlength="{{ max_question_length }}" size="60" required>
+        <button type="submit">Ask</button>
+    </form>
+
+    {% if error %}
+        <p><strong>{{ error }}</strong></p>
+    {% endif %}
+
+    {% if answer %}
+        <h2>Answer</h2>
+        <p>{{ answer }}</p>
+
+        <h3>Facts used</h3>
+        {% if top_facts %}
+            <ul>
+            {% for fact in top_facts %}
+                <li>{{ fact.text }} (submitted by {{ fact.author }})</li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>No approved facts yet.</p>
+        {% endif %}
+    {% endif %}
+</body>
+</html>

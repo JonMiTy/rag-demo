@@ -1,0 +1,4 @@
+flask
+numpy
+requests
+sentence-transformers
