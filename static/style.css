@@ -1,0 +1,131 @@
+/* Page: a narrow, centered column is easier to read */
+body {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    color: #222;
+    background: #fff;
+}
+
+/* Navigation bar at the top of every page */
+nav {
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+nav a {
+    margin-right: 20px;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Headings */
+h1 {
+    color: #1e3a8a;
+    font-size: 1.8em;
+}
+
+h2 {
+    font-size: 1.3em;
+    margin-top: 30px;
+}
+
+h3 {
+    font-size: 1.1em;
+}
+
+/* Text boxes fill the column so long facts and prompts fit */
+input[type="text"],
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    margin: 4px 0 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font: inherit;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+/* Buttons */
+button {
+    padding: 6px 14px;
+    border: 1px solid #2563eb;
+    border-radius: 4px;
+    background: #2563eb;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+/* A lighter button for less important actions, like Reject */
+button.secondary {
+    background: #fff;
+    color: #2563eb;
+}
+
+button.secondary:hover {
+    background: #eff6ff;
+}
+
+/* Error and success messages */
+.error,
+.message {
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.message {
+    background: #eff6ff;
+    color: #1e3a8a;
+}
+
+/* The chatbot's answer */
+.answer {
+    padding: 10px 15px;
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    white-space: pre-line;  /* keep the LLM's line breaks */
+}
+
+/* Lists of facts: one fact per row, separated by a thin line */
+.fact-list {
+    list-style: none;
+    padding: 0;
+}
+
+.fact-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.author {
+    color: #666;
+}
+
+/* Keeps the Approve and Reject buttons on the same line as the fact */
+.inline-form {
+    display: inline;
+    margin-left: 6px;
+}

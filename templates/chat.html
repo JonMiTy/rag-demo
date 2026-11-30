@@ -3,30 +3,31 @@
 <head>
     <meta charset="utf-8">
     <title>Chat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <p><a href="/">Chat</a> | <a href="/submit">Submit Facts</a> | <a href="/admin">Admin</a></p>
+    <nav><a href="/">Chat</a><a href="/submit">Submit Facts</a><a href="/admin">Admin</a></nav>
     <h1>Ask the Collegian Sports Chatbot</h1>
 
     <form method="post">
         <input type="text" name="question" value="{{ question }}"
-               maxlength="{{ max_question_length }}" size="60" required>
+               maxlength="{{ max_question_length }}" required>
         <button type="submit">Ask</button>
     </form>
 
     {% if error %}
-        <p><strong>{{ error }}</strong></p>
+        <p class="error">{{ error }}</p>
     {% endif %}
 
     {% if answer %}
         <h2>Answer</h2>
-        <p>{{ answer }}</p>
+        <div class="answer">{{ answer }}</div>
 
         <h3>Facts used</h3>
         {% if top_facts %}
-            <ul>
+            <ul class="fact-list">
             {% for fact in top_facts %}
-                <li>{{ fact.text }} (submitted by {{ fact.author }})</li>
+                <li>{{ fact.text }} <span class="author">(submitted by {{ fact.author }})</span></li>
             {% endfor %}
             </ul>
         {% else %}

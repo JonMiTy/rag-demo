@@ -22,8 +22,17 @@ A simple RAG chatbot built to teach how RAG works. Users submit facts, an admin 
 ```
 pip install -r requirements.txt
 ollama pull qwen2.5:3b
-export ADMIN_PASSWORD=changeme
 ```
+
+Set the admin password in the same terminal you will run the app from:
+
+| Shell | Command |
+| -- | -- |
+| Linux / macOS / Git Bash | `export ADMIN_PASSWORD=changeme` |
+| Windows PowerShell | `$env:ADMIN_PASSWORD = "changeme"` |
+| Windows Command Prompt | `set ADMIN_PASSWORD=changeme` |
+
+The password lasts until that terminal is closed. The app reads it once at startup, so restart the app after changing it.
 
 ## Run
 
@@ -31,16 +40,19 @@ export ADMIN_PASSWORD=changeme
 python app.py
 ```
 
-The app listens on `0.0.0.0:5000` so other machines on the local network can reach it. Ollama must be running.
+The app listens on `0.0.0.0:5000` so other machines on the local network can reach it. Ollama must be running. The first run downloads the embedding model, so wait for the `Running on http://127.0.0.1:5000` line before opening the browser.
+
+At `/admin` the browser asks for a username and password. Enter any username and the `ADMIN_PASSWORD` value.
 
 ## Tech Stack
 
 | Layer | Tech |
 | -- | -- |
-| Frontend | Plain HTML templates (Jinja), no JavaScript framework |
+| Frontend | Plain HTML templates (Jinja) and one CSS file, no JavaScript |
 | Backend | Flask |
+| Admin login | HTTP Basic auth checked against `ADMIN_PASSWORD` |
 | Database | SQLite |
-| LLM | Qwen 2.5 3B via Ollama at `http://localhost:11434` |
+| LLM | Qwen 2.5 3B via Ollama at `http://localhost:11434`, called with `requests` |
 | Embedding model | all-MiniLM-L6-v2 via sentence-transformers |
 | Retrieval | NumPy cosine similarity, no vector database |
 
@@ -52,6 +64,8 @@ PROMPT.md           # system prompt
 initial-facts.csv   # seed facts, columns: text,author
 requirements.txt
 templates/          # chat.html, submit.html, admin.html
+static/style.css    # shared styles for all pages
+.gitignore          # keeps facts.db, __pycache__/, and venvs out of git
 facts.db            # created on first run
 ```
 

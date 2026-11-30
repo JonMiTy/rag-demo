@@ -3,22 +3,23 @@
 <head>
     <meta charset="utf-8">
     <title>Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <p><a href="/">Chat</a> | <a href="/submit">Submit Facts</a> | <a href="/admin">Admin</a></p>
+    <nav><a href="/">Chat</a><a href="/submit">Submit Facts</a><a href="/admin">Admin</a></nav>
     <h1>Admin</h1>
 
     <h2>Pending Facts</h2>
     {% if pending_facts %}
-        <ul>
+        <ul class="fact-list">
         {% for fact in pending_facts %}
             <li>
-                {{ fact.text }} (submitted by {{ fact.author }})
-                <form method="post" action="/admin/approve/{{ fact.id }}" style="display: inline">
+                {{ fact.text }} <span class="author">(submitted by {{ fact.author }})</span>
+                <form method="post" action="/admin/approve/{{ fact.id }}" class="inline-form">
                     <button type="submit">Approve</button>
                 </form>
-                <form method="post" action="/admin/reject/{{ fact.id }}" style="display: inline">
-                    <button type="submit">Reject</button>
+                <form method="post" action="/admin/reject/{{ fact.id }}" class="inline-form">
+                    <button type="submit" class="secondary">Reject</button>
                 </form>
             </li>
         {% endfor %}
@@ -29,9 +30,9 @@
 
     <h2>Rejected Facts</h2>
     {% if rejected_facts %}
-        <ul>
+        <ul class="fact-list">
         {% for fact in rejected_facts %}
-            <li>{{ fact.text }} (submitted by {{ fact.author }})</li>
+            <li>{{ fact.text }} <span class="author">(submitted by {{ fact.author }})</span></li>
         {% endfor %}
         </ul>
     {% else %}
@@ -40,7 +41,7 @@
 
     <h2>System Prompt</h2>
     <form method="post" action="/admin/prompt">
-        <textarea name="system_prompt" rows="15" cols="80">{{ system_prompt }}</textarea><br>
+        <textarea name="system_prompt" rows="15">{{ system_prompt }}</textarea>
         <button type="submit">Save Prompt</button>
     </form>
 </body>
